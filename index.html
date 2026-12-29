@@ -196,7 +196,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ft{position:absolute;pointer-events:none;z-index:0;will-change:translate,rotate}
 .ft svg{display:block;width:100%;height:auto;animation:bob 7s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
-.brand,.svc,.vid,.loc{overflow:clip}
+.brand,.svc,.vid,.loc{overflow:clip;position:relative}
 .brand>.wrap,.svc>.wrap,.vid>.wrap,.loc>.wrap{position:relative;z-index:1}
 .bc{position:relative;transform-style:preserve-3d}
 .bc.tl{transition:transform .12s ease-out,box-shadow .3s}
@@ -232,12 +232,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hs-bar{margin:0 clamp(20px,6vw,90px);height:4px;border-radius:4px;background:#dbe5fa;overflow:hidden}
 .hs-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--blue));transform:scaleX(0);transform-origin:0 50%}
 .vid{position:relative;background:radial-gradient(700px circle at var(--sx,50%) var(--sy,30%),rgba(246,178,27,.16),transparent 60%),var(--ink)}
-.map.rv{clip-path:circle(0% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1),opacity .7s,transform .7s}
-.map.rv.in{clip-path:circle(80% at 50% 50%)}
+.map{background:#e9f1ff}
+.map iframe{clip-path:circle(0% at 50% 50%);transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1)}
+.map.in iframe{clip-path:circle(80% at 50% 50%)}
 .bigmark{font:400 clamp(6rem,24vw,20rem)/.9 var(--script);text-align:center;margin-top:50px;color:transparent;background:linear-gradient(90deg,var(--yellow),var(--blue) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;padding:0 .12em .12em;opacity:0;transform:translateY(40px);transition:1.4s cubic-bezier(.2,.7,.2,1)}
 .bigmark.in{opacity:.9;transform:none}
 @media(max-width:900px){.hc{width:74vw}.st-stats{gap:12px}.st-stats span{font-size:.8rem}.ft{opacity:.5}.hs{height:340vh}}
-@media(prefers-reduced-motion:reduce){.ft svg{animation:none}.st .sw2{color:#fff}.map.rv{clip-path:none}.bigmark{opacity:.9;transform:none}}
+@media(prefers-reduced-motion:reduce){.ft svg{animation:none}.st .sw2{color:#fff}.map iframe{clip-path:none}.bigmark{opacity:.9;transform:none}}
+
+/* ---- muñequito ---- */
+#pet{position:fixed;left:0;top:0;z-index:35;width:84px;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+#pet.on{opacity:1}
+#pet .in{pointer-events:auto;cursor:pointer;transform-origin:50% 100%;animation:pbob 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 12px rgba(11,27,77,.28))}
+#pet .in.hop{animation:phop .7s cubic-bezier(.3,.8,.4,1)}
+@keyframes pbob{50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes phop{0%{transform:scale(1,1)}20%{transform:scale(1.12,.84)}50%{transform:translateY(-34px) scale(.92,1.1) rotate(-6deg)}78%{transform:translateY(0) scale(1.1,.88)}100%{transform:scale(1,1)}}
+#pet svg{display:block;width:100%;height:auto;overflow:visible}
+#pet .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#pet .arm{transform-box:fill-box;transform-origin:50% 0;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+#pet .bub{position:absolute;right:92px;top:2px;white-space:nowrap;background:#fff;color:var(--ink);font:700 .82rem var(--body);padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 14px 30px -14px rgba(11,27,77,.6);border:1px solid #dbe5fa;opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:.3s;pointer-events:none}
+#pet .bub.on{opacity:1;transform:none}
+@media(max-width:900px){#pet{width:58px}#pet .bub{right:64px;font-size:.74rem;white-space:normal;width:150px}}
+@media(prefers-reduced-motion:reduce){#pet .in,#pet .eye,#pet .arm{animation:none}}
 @media(max-width:900px){
   .bar nav{display:none}
   .b-mark,.b-pal,.b-pat,.b-voz{grid-column:span 12}
@@ -255,6 +273,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <div class="prog" id="prog"></div><div class="toast" id="toast" role="status"></div>
+<div id="pet" aria-hidden="true"><div class="bub" id="petb"></div><div class="in" id="petin"><svg viewBox="0 0 100 125">
+<ellipse cx="50" cy="118" rx="26" ry="5" fill="#0b1b4d" opacity=".12"/>
+<path d="M34 92c-2 12-1 20 5 22 5 1 8-4 9-14M66 92c2 12 1 20-5 22-5 1-8-4-9-14" fill="#fff" stroke="#2d2b9b" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="38" cy="116" rx="10" ry="5" fill="#1f3fc4"/><ellipse cx="62" cy="116" rx="10" ry="5" fill="#1f3fc4"/>
+<g class="arm"><path d="M84 58c10-4 14-14 10-22" fill="none" stroke="#2d2b9b" stroke-width="3" stroke-linecap="round"/><circle cx="93" cy="35" r="6" fill="#f6b21b" stroke="#2d2b9b" stroke-width="2.5"/></g>
+<path d="M16 58C16 52 10 50 10 40 10 20 28 8 50 8s40 12 40 32c0 10-6 12-6 18 0 14-4 24-6 38-1 8-6 12-12 12-7 0-7-12-13-12s-6 12-13 12c-6 0-11-4-12-12-2-14-6-24-6-38z" fill="#fff" stroke="#2d2b9b" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M24 24c6-8 16-12 26-12" fill="none" stroke="#bfe3ff" stroke-width="5" stroke-linecap="round"/>
+<path d="M18 58c-6-2-10 3-8 9" fill="none" stroke="#2d2b9b" stroke-width="3" stroke-linecap="round"/>
+<g id="petEyes"><ellipse class="eye" cx="38" cy="50" rx="5.500" ry="7.500" fill="#0b1b4d"/><ellipse class="eye" cx="62" cy="50" rx="5.500" ry="7.500" fill="#0b1b4d"/><circle cx="40" cy="47" r="2" fill="#fff"/><circle cx="64" cy="47" r="2" fill="#fff"/></g>
+<ellipse cx="27" cy="63" rx="6" ry="3.500" fill="#ff9bb0" opacity=".7"/><ellipse cx="73" cy="63" rx="6" ry="3.500" fill="#ff9bb0" opacity=".7"/>
+<path d="M41 65c3 8 15 8 18 0z" fill="#e5384f" stroke="#2d2b9b" stroke-width="2.500" stroke-linejoin="round"/>
+<path d="M44 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" transform="translate(6 -10) scale(.55)" fill="#f6b21b"/>
+</svg></div></div>
 <header class="bar">
   <a class="logo" href="#top" aria-label="Dr. Lud"><i>DL</i>Dr. Lud</a>
   <nav aria-label="Principal"><a href="#story">El consultorio</a><a href="#marca">La marca</a><a href="#servicios">Tratamientos</a><a href="#agenda">Agenda</a><a href="#videos">Videos</a><a href="#ubicacion">Ubicación</a></nav>
@@ -661,6 +692,55 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
   const toast = document.getElementById('toast'); let tt;
   document.querySelectorAll('.sw div').forEach(d => d.addEventListener('click', () => { const hex = d.querySelector('small span').textContent; navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => { }); toast.textContent = 'Color ' + hex + ' copiado'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); }));
   document.querySelectorAll('.bigmark').forEach(el => io.observe(el));
+}
+
+
+/* ---------- muñequito que acompaña la página ---------- */
+{
+  const pet = document.getElementById('pet'), pin = document.getElementById('petin'), bub = document.getElementById('petb'), eyes = document.getElementById('petEyes');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const A = [
+    ['#marca .sec-t', '¡Hola! Esta es nuestra marca 💛'],
+    ['#st', 'Cada sonrisa cuenta'],
+    ['#servicios .hs-head', 'Desliza para ver todo ➜'],
+    ['#agenda .sec-t', 'Elige tu horario aquí'],
+    ['#videos .sec-t', 'Mira cómo trabajamos'],
+    ['#ubicacion .sec-t', 'Aquí te esperamos 🦷']
+  ].map(([s, t]) => ({ el: document.querySelector(s), t })).filter(a => a.el);
+  const sto = document.getElementById('story'), vp = () => document.documentElement.clientWidth;
+  const rand = ['¡Hola! 👋', '¿Agendamos tu cita?', 'Cuida tu sonrisa', '¡Sonríe! 😁', 'Escríbenos por WhatsApp'];
+  let x = vp() - 100, y = innerHeight * .6, tx = x, ty = y, cur = -1, bt, mx = 0, my = 0;
+  function say(t, ms = 2800) { bub.textContent = t; bub.classList.add('on'); clearTimeout(bt); bt = setTimeout(() => bub.classList.remove('on'), ms); }
+  function hop() { pin.classList.remove('hop'); void pin.offsetWidth; pin.classList.add('hop'); }
+  function pick() {
+    const vh = innerHeight, mob = vp() <= 900;
+    const end = sto.offsetTop + sto.offsetHeight - vh * 1.4;
+    if (scrollY < end) return -2;
+    let k = -1;
+    A.forEach((a, i) => { const r = a.el.getBoundingClientRect(); if (r.top < vh * .55) k = i; });
+    if (k < 0) k = 0;
+    const r = A[k].el.getBoundingClientRect(), w = pet.offsetWidth;
+    const inView = r.top > 70 && r.top < vh - 140;
+    tx = vp() - w - (mob ? 12 : 26);
+    ty = mob ? vh - w * 1.5 - 16 : Math.min(vh - w * 1.5 - 16, Math.max(90, inView ? r.top - 4 : vh * .55));
+    return k;
+  }
+  function loop() {
+    const k = pick();
+    if (k === -2) pet.classList.remove('on');
+    else {
+      pet.classList.add('on');
+      if (k !== cur) { cur = k; hop(); say(A[k].t); }
+    }
+    x += (tx - x) * .09; y += (ty - y) * .09;
+    pet.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const b = pet.getBoundingClientRect(), dx = mx - (b.left + b.width / 2), dy = my - (b.top + b.height * .4), d = Math.hypot(dx, dy) || 1;
+    eyes.style.transform = `translate(${dx / d * 2.5}px,${dy / d * 2}px)`;
+    requestAnimationFrame(loop);
+  }
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  pin.addEventListener('click', () => { hop(); say(rand[Math.floor(Math.random() * rand.length)], 2600); });
+  if (!reduced) requestAnimationFrame(loop); else { tx = vp() - 100; pick(); pet.style.transform = `translate3d(${tx}px,${ty}px,0)`; pet.classList.add('on'); }
 }
 
 /* tarjeta 3D */
