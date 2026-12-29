@@ -157,6 +157,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
+
+/* ---- animaciones extra (fuera del 3D del inicio) ---- */
+.mq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:20px 0;position:relative;z-index:2}
+.mq div{display:inline-flex;animation:mq 38s linear infinite;will-change:transform}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:800 clamp(1.1rem,2.2vw,1.7rem) var(--display);letter-spacing:.02em;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.mq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--yellow);flex:none}
+.mq span:nth-child(3n+2){color:var(--yellow)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec-t .w{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.sec-t.in .w{opacity:1;transform:none;filter:none}
+.bgrid .rv{transform:translateY(44px) scale(.95)}
+.bgrid .rv.in{transform:none}
+.bc{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.bc.in:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,27,77,.55)}
+.b-mark .disc{position:relative;overflow:hidden;animation:fl 6s ease-in-out infinite}
+.b-mark .disc::after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);transform:translateX(-100%);animation:sh 5.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+@keyframes sh{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.wave{animation:wv 6s linear infinite}
+.teeth{animation:tt 9s linear infinite}
+@keyframes wv{to{background-position:160px 0}}
+@keyframes tt{to{background-position:70px 0}}
+.btn{translate:var(--mx,0) var(--my,0);transition:transform .2s,box-shadow .2s,background .2s,translate .25s cubic-bezier(.2,.7,.2,1)}
+.slot,.sc{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}}
+.reel{transition:transform .35s,box-shadow .35s}
+.reel:hover{transform:translateY(-8px);box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.info>div,.map{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.info>div:hover{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.sec-t .w{opacity:1;transform:none;filter:none}.mq div{animation:none}}
 @media(max-width:900px){
   .bar nav{display:none}
   .b-mark,.b-pal,.b-pat,.b-voz{grid-column:span 12}
@@ -216,6 +247,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="hint" id="hint">Desliza</div>
   </div>
 </section>
+
+<div class="mq" aria-hidden="true"><div><span>Ortodoncia</span><span>Implantes dentales</span><span>Carillas</span><span>Diseño de sonrisa</span><span>Blanqueamiento</span><span>Endodoncia</span><span>Limpieza dental</span><span>Atención para niños</span><span>Ortodoncia</span><span>Implantes dentales</span><span>Carillas</span><span>Diseño de sonrisa</span><span>Blanqueamiento</span><span>Endodoncia</span><span>Limpieza dental</span><span>Atención para niños</span></div></div>
 
 <section class="brand" id="marca">
   <div class="wrap">
@@ -497,6 +530,22 @@ document.querySelectorAll('a.wa').forEach(a => a.href = waHref);
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.info>div,.map').forEach(el => el.classList.add('rv'));
+document.querySelectorAll('.info>div,.map').forEach(el => el.classList.add('rv'));
+document.querySelectorAll('.sec-t').forEach(t => {
+  const txt = t.textContent; t.setAttribute('aria-label', txt); t.textContent = '';
+  txt.split(' ').forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; s.style.transitionDelay = (i * 70) + 'ms'; t.appendChild(s); t.appendChild(document.createTextNode(' ')); });
+  io.observe(t);
+});
+[...document.querySelectorAll('.bgrid,.reels,.info')].forEach(g => [...g.children].forEach((c, i) => { if (c.classList.contains('rv')) c.style.transitionDelay = (i * 110) + 'ms'; }));
+if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  document.querySelectorAll('.btn').forEach(b => {
+    if (b.closest('.story') || b.closest('.bar')) return;
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .22) + 'px'); b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .3) + 'px'); });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+}
+
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 /* tarjeta 3D */
@@ -538,7 +587,7 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
       const ch = c.querySelector('.chips2');
       SV.forEach(([g, l]) => l.forEach(n => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'sc'; b.setAttribute('aria-pressed', set.has(n)); b.textContent = n;
-        b.onclick = () => { set.has(n) ? set.delete(n) : set.add(n); b.setAttribute('aria-pressed', set.has(n)); c.classList.remove('bad'); $('#svcErr').classList.remove('bad'); upd(); };
+        b.style.setProperty('--i', ch.children.length); b.onclick = () => { set.has(n) ? set.delete(n) : set.add(n); b.setAttribute('aria-pressed', set.has(n)); c.classList.remove('bad'); $('#svcErr').classList.remove('bad'); upd(); };
         ch.appendChild(b);
       }));
       const q = c.querySelector('.ph button'); if (q) q.onclick = () => { P.splice(i, 1); people(); slots(); upd(); };
@@ -563,8 +612,8 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
       return;
     }
     av.textContent = `Horarios que nos quedan disponibles el ${dayName(d.value)}: ${starts.length}. Cada persona ocupa unos 45 min.`;
-    starts.forEach(s => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = n > 1 ? `${fmt(s.t)} – ${fmt(s.t + STEP * n)}` : fmt(s.t);
+    starts.forEach((s, si) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.style.setProperty('--i', si); b.textContent = n > 1 ? `${fmt(s.t)} – ${fmt(s.t + STEP * n)}` : fmt(s.t);
       b.onclick = () => { wrap.querySelectorAll('.slot').forEach(x => x.classList.remove('on')); b.classList.add('on'); hour = fmt(s.t); wrap.closest('.f').classList.remove('bad'); upd(); };
       wrap.appendChild(b);
     });
