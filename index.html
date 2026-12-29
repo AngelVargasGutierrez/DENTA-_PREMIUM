@@ -188,6 +188,56 @@ button{font:inherit;color:inherit;cursor:pointer}
 .info>div,.map{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .25s}
 .info>div:hover{border-color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.sec-t .w{opacity:1;transform:none;filter:none}.mq div{animation:none}}
+
+/* ---- nivel 2: animaciones ligadas al scroll ---- */
+.prog{position:fixed;left:0;top:0;height:4px;width:100%;z-index:40;background:linear-gradient(90deg,var(--yellow),var(--blue));transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .3s}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font:700 .9rem var(--body);transform:translate(-50%,30px);opacity:0;transition:.35s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.ft{position:absolute;pointer-events:none;z-index:0;will-change:translate,rotate}
+.ft svg{display:block;width:100%;height:auto;animation:bob 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+.brand,.svc,.vid,.loc{overflow:clip}
+.brand>.wrap,.svc>.wrap,.vid>.wrap,.loc>.wrap{position:relative;z-index:1}
+.bc{position:relative;transform-style:preserve-3d}
+.bc.tl{transition:transform .12s ease-out,box-shadow .3s}
+.bc::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s}
+.bc.tl::before{opacity:1}
+.sw div{cursor:pointer}
+.st{height:300vh;position:relative;background:var(--blue)}
+.st-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,5vh,56px);padding:80px clamp(20px,6vw,90px) 40px;background:radial-gradient(700px circle at var(--sx,50%) var(--sy,40%),rgba(246,178,27,.22),transparent 60%),linear-gradient(160deg,#1f3fc4,#0b1b4d)}
+.st p.big{font:800 clamp(1.9rem,5.2vw,4.6rem)/1.12 var(--display);letter-spacing:-.02em;max-width:18em}
+.st .sw2{display:inline-block;color:rgba(255,255,255,.16);transition:color .25s}
+.st .sw2.on{color:#fff}
+.st .sw2.hl.on{color:var(--yellow)}
+.st-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:880px}
+.st-stats div{border-top:2px solid rgba(255,255,255,.3);padding-top:14px;opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.st-stats.in div{opacity:1;transform:none}
+.st-stats div:nth-child(2){transition-delay:.15s}.st-stats div:nth-child(3){transition-delay:.3s}
+.st-stats b{display:block;font:800 clamp(2.4rem,6vw,4.6rem)/1 var(--display);color:var(--yellow);font-variant-numeric:tabular-nums}
+.st-stats span{color:#cfdcff;font-size:.95rem}
+.hs{height:380vh;position:relative;background:var(--paper)}
+.hs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,40px);padding-top:70px}
+.hs-head{padding:0 clamp(20px,6vw,90px)}
+.hs-head .sec-t{margin-bottom:0}
+.hs-track{display:flex;gap:22px;padding:0 clamp(20px,6vw,90px);width:max-content;will-change:transform}
+.hc{width:clamp(270px,26vw,370px);height:clamp(290px,44vh,410px);border-radius:32px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid #dbe5fa;box-shadow:0 26px 50px -34px rgba(11,27,77,.55);position:relative;overflow:hidden}
+.hc:nth-child(3n+1){background:var(--yellow);border-color:var(--yellow)}
+.hc:nth-child(3n+2){background:var(--blue);color:#fff;border-color:var(--blue)}
+.hc small{font:800 .8rem var(--body);letter-spacing:.2em;opacity:.7}
+.hc .n{font:800 clamp(4.5rem,9vw,7rem)/1 var(--display);opacity:.14;position:absolute;right:18px;top:6px;letter-spacing:-.04em}
+.hc h3{font:800 clamp(1.5rem,2.4vw,2rem)/1.1 var(--display);margin-bottom:8px}
+.hc p{font-size:.98rem;opacity:.85;max-width:26ch}
+.hc i{display:block;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;font-size:1.6rem;font-style:normal}
+.hc:nth-child(3n+2) i{background:rgba(255,255,255,.18)}
+.hs-bar{margin:0 clamp(20px,6vw,90px);height:4px;border-radius:4px;background:#dbe5fa;overflow:hidden}
+.hs-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--blue));transform:scaleX(0);transform-origin:0 50%}
+.vid{position:relative;background:radial-gradient(700px circle at var(--sx,50%) var(--sy,30%),rgba(246,178,27,.16),transparent 60%),var(--ink)}
+.map.rv{clip-path:circle(0% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1),opacity .7s,transform .7s}
+.map.rv.in{clip-path:circle(80% at 50% 50%)}
+.bigmark{font:400 clamp(6rem,24vw,20rem)/.9 var(--script);text-align:center;margin-top:50px;color:transparent;background:linear-gradient(90deg,var(--yellow),var(--blue) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;padding:0 .12em .12em;opacity:0;transform:translateY(40px);transition:1.4s cubic-bezier(.2,.7,.2,1)}
+.bigmark.in{opacity:.9;transform:none}
+@media(max-width:900px){.hc{width:74vw}.st-stats{gap:12px}.st-stats span{font-size:.8rem}.ft{opacity:.5}.hs{height:340vh}}
+@media(prefers-reduced-motion:reduce){.ft svg{animation:none}.st .sw2{color:#fff}.map.rv{clip-path:none}.bigmark{opacity:.9;transform:none}}
 @media(max-width:900px){
   .bar nav{display:none}
   .b-mark,.b-pal,.b-pat,.b-voz{grid-column:span 12}
@@ -204,9 +254,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 
+<div class="prog" id="prog"></div><div class="toast" id="toast" role="status"></div>
 <header class="bar">
   <a class="logo" href="#top" aria-label="Dr. Lud"><i>DL</i>Dr. Lud</a>
-  <nav aria-label="Principal"><a href="#story">El consultorio</a><a href="#marca">La marca</a><a href="#agenda">Agenda</a><a href="#videos">Videos</a><a href="#ubicacion">Ubicación</a></nav>
+  <nav aria-label="Principal"><a href="#story">El consultorio</a><a href="#marca">La marca</a><a href="#servicios">Tratamientos</a><a href="#agenda">Agenda</a><a href="#videos">Videos</a><a href="#ubicacion">Ubicación</a></nav>
   <a class="btn y wa" href="#" target="_blank" rel="noopener">Agenda tu cita</a>
 </header>
 
@@ -272,6 +323,25 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
+<section class="st" id="st">
+  <div class="st-pin" id="stpin">
+    <p class="big" id="stp">Cada sonrisa cuenta. Tu nueva sonrisa empieza aquí. Confía en manos expertas, confía en tu sonrisa.</p>
+    <div class="st-stats" id="stats">
+      <div><b data-n="8">0</b><span>tratamientos y servicios</span></div>
+      <div><b data-n="6">0</b><span>días de atención a la semana</span></div>
+      <div><b data-n="12">0</b><span>horas al día, de 8:00 a 20:00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="hs" id="servicios">
+  <div class="hs-pin" id="hspin">
+    <div class="hs-head"><p class="eyebrow">Tratamientos</p><h2 class="sec-t">Lo que podemos resolver</h2></div>
+    <div class="hs-track" id="hstrack"><article class="hc"><span class="n">01</span><i aria-hidden="true">🦷</i><div><small>01 / 08</small><h3>Ortodoncia</h3><p>Alineamos tus dientes con brackets, para adultos y niños.</p></div></article><article class="hc"><span class="n">02</span><i aria-hidden="true">✨</i><div><small>02 / 08</small><h3>Implantes dentales</h3><p>Recupera la pieza que te falta con un implante.</p></div></article><article class="hc"><span class="n">03</span><i aria-hidden="true">😁</i><div><small>03 / 08</small><h3>Carillas</h3><p>Mejora la forma y el color de tu sonrisa.</p></div></article><article class="hc"><span class="n">04</span><i aria-hidden="true">🎨</i><div><small>04 / 08</small><h3>Diseño de sonrisa</h3><p>Planificamos tu sonrisa para que se vea natural.</p></div></article><article class="hc"><span class="n">05</span><i aria-hidden="true">💎</i><div><small>05 / 08</small><h3>Blanqueamiento</h3><p>Dientes más claros, con cuidado de tu esmalte.</p></div></article><article class="hc"><span class="n">06</span><i aria-hidden="true">🔬</i><div><small>06 / 08</small><h3>Endodoncia</h3><p>Tratamos el interior del diente para conservarlo.</p></div></article><article class="hc"><span class="n">07</span><i aria-hidden="true">🪥</i><div><small>07 / 08</small><h3>Limpieza dental</h3><p>Profilaxis para cuidar tus dientes y encías.</p></div></article><article class="hc"><span class="n">08</span><i aria-hidden="true">🧸</i><div><small>08 / 08</small><h3>Atención para niños</h3><p>Los pequeños merecen un cuidado especial.</p></div></article></div>
+    <div class="hs-bar"><i id="hsbar"></i></div>
+  </div>
+</section>
+
 <section class="svc" id="agenda">
   <div class="wrap">
     <p class="eyebrow">Agenda tu cita</p>
@@ -330,6 +400,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
       <div class="map"><iframe title="Mapa de Dr. Lud en Tacna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20San%20Mart%C3%ADn%20410%2C%20Tacna%2C%20Peru&amp;output=embed"></iframe></div>
     </div>
+    <div class="bigmark" aria-hidden="true">Dr. Lud</div>
     <p class="foot">© <span id="yr"></span> Dr. Lud · Sitio de demostración. El consultorio 3D es una recreación ilustrativa; la marca y los datos vienen de sus redes.</p>
   </div>
 </section>
@@ -547,6 +618,50 @@ if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:
 }
 
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+
+/* ---------- nivel 2: scroll ---------- */
+{
+  const tooth = '<svg viewBox="0 0 70 80"><path d="M35 8c-8-6-24 0-24 15 0 11 6 15 7.500 26 1.200 6 3.500 9 6 9s4-8.500 8.500-8.500S43 58 45 58s4.800-3 6-9c1.500-11 7.500-15 7.500-26C58.500 8 43 2 35 8z" fill="#fff" fill-opacity=".9" stroke="#2d2b9b" stroke-opacity=".35" stroke-width="3"/></svg>';
+  const defs = [['.brand', [[6,12,70,-12,.07],[90,28,46,14,-.05],[8,62,54,-8,.1],[86,80,80,18,-.08]]], ['.svc', [[3,10,60,10,.06],[92,60,76,-14,-.07]]], ['.vid', [[5,70,64,12,.08],[90,15,52,-10,-.06]]], ['.loc', [[88,8,60,-12,.07]]]];
+  defs.forEach(([sel, list]) => { const sec = document.querySelector(sel); if (!sec) return; list.forEach(([x, y, w, rot, sp], k) => { const f = document.createElement('div'); f.className = 'ft'; f.innerHTML = tooth; f.style.cssText = `left:${x}%;top:${y}%;width:${w}px;rotate:${rot}deg`; f.firstChild.style.setProperty('--d', (k * -1.7) + 's'); f.dataset.par = sp; sec.appendChild(f); }); });
+  const par = [...document.querySelectorAll('[data-par]')];
+  document.querySelectorAll('.reel').forEach((r, i) => { r.dataset.par = i % 2 ? '-.05' : '.05'; par.push(r); });
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog = document.getElementById('prog'), storyEl = document.getElementById('story');
+  const st = document.getElementById('st'), stp = document.getElementById('stp');
+  const words = stp.textContent.split(' '); stp.textContent = '';
+  const wsp = words.map(w => { const s = document.createElement('span'); s.className = 'sw2' + (/sonrisa/i.test(w) ? ' hl' : ''); s.textContent = w; stp.appendChild(s); stp.appendChild(document.createTextNode(' ')); return s; });
+  const hs = document.getElementById('hs') || document.getElementById('servicios'), track = document.getElementById('hstrack'), bar = document.getElementById('hsbar');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let tick = false;
+  function onScroll() {
+    tick = false; const vh = innerHeight, sy = scrollY, doc = document.documentElement.scrollHeight - vh;
+    const after = storyEl.offsetTop + storyEl.offsetHeight - vh;
+    prog.style.opacity = sy > after ? 1 : 0; prog.style.transform = `scaleX(${clamp((sy - after) / Math.max(1, doc - after))})`;
+    let r = st.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
+    const n = wsp.length; wsp.forEach((w, i) => w.classList.toggle('on', reduced || p * (n + 2) > i + .4));
+    r = hs.getBoundingClientRect(); p = clamp(-r.top / (r.height - vh));
+    const max = Math.max(0, track.scrollWidth - innerWidth + 24); track.style.transform = `translate3d(${-p * max}px,0,0)`; bar.style.transform = `scaleX(${p})`;
+    if (!reduced) par.forEach(el => { const b = el.getBoundingClientRect(); if (b.bottom < -200 || b.top > vh + 200) return; el.style.translate = `0 ${((b.top + b.height / 2) - vh / 2) * parseFloat(el.dataset.par)}px`; });
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+  /* contadores */
+  const stats = document.getElementById('stats');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); stats.classList.add('in'); stats.querySelectorAll('b').forEach(b => { const to = +b.dataset.n, t0 = performance.now(); const step = t => { const k = clamp((t - t0) / 1600); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; reduced ? b.textContent = to : requestAnimationFrame(step); }); }), { threshold: .4 }).observe(stats);
+  /* foco de luz en secciones oscuras */
+  document.querySelectorAll('.st-pin,.vid').forEach(s => s.addEventListener('pointermove', e => { const b = s.getBoundingClientRect(); s.style.setProperty('--sx', (e.clientX - b.left) + 'px'); s.style.setProperty('--sy', (e.clientY - b.top) + 'px'); }));
+  /* inclinacion 3D con brillo en las tarjetas de marca */
+  if (matchMedia('(hover:hover)').matches && !reduced) document.querySelectorAll('.bgrid .bc:not(.b-card)').forEach(c => {
+    c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; c.classList.add('tl'); c.style.transitionDelay = '0ms'; c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 9}deg) rotateY(${(x - .5) * 11}deg) translateY(-6px)`; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); });
+    c.addEventListener('pointerleave', () => { c.classList.remove('tl'); c.style.transform = ''; });
+  });
+  /* copiar color */
+  const toast = document.getElementById('toast'); let tt;
+  document.querySelectorAll('.sw div').forEach(d => d.addEventListener('click', () => { const hex = d.querySelector('small span').textContent; navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => { }); toast.textContent = 'Color ' + hex + ' copiado'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); }));
+  document.querySelectorAll('.bigmark').forEach(el => io.observe(el));
+}
 
 /* tarjeta 3D */
 {
